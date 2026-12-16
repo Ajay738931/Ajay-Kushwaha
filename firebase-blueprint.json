@@ -1,0 +1,296 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated school user profile with server-enforced RBAC role and linked student IDs.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "email": { "type": "string", "description": "Google account email" },
+        "displayName": { "type": "string", "description": "Full display name" },
+        "role": {
+          "type": "string",
+          "enum": ["SUPER_ADMIN", "TEACHER", "PARENT", "RECEPTION_STAFF"],
+          "description": "Authoritative RBAC role"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["ACTIVE", "INACTIVE"],
+          "description": "Account activation status"
+        },
+        "phone": { "type": "string", "description": "Optional contact number" },
+        "linkedStudentIds": {
+          "type": "array",
+          "description": "Bounded list of linked student document IDs for parents"
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "enum": ["EN", "HI"],
+          "description": "Preferred UI language"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp on creation"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp on last update"
+        }
+      },
+      "required": [
+        "userId",
+        "email",
+        "displayName",
+        "role",
+        "status",
+        "linkedStudentIds",
+        "preferredLanguage",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Enrolled student record at Sunrise Education Academy (Nursery to Class 8).",
+      "type": "object",
+      "properties": {
+        "admissionNumber": { "type": "string" },
+        "name": { "type": "string" },
+        "fatherName": { "type": "string" },
+        "motherName": { "type": "string" },
+        "dob": { "type": "string" },
+        "gender": { "type": "string", "enum": ["MALE", "FEMALE", "OTHER"] },
+        "className": {
+          "type": "string",
+          "enum": [
+            "Nursery", "LKG", "UKG",
+            "Class 1", "Class 2", "Class 3", "Class 4",
+            "Class 5", "Class 6", "Class 7", "Class 8"
+          ]
+        },
+        "section": { "type": "string" },
+        "rollNumber": { "type": "string" },
+        "parentMobile": { "type": "string" },
+        "parentEmail": { "type": "string" },
+        "address": { "type": "string" },
+        "photoUri": { "type": "string" },
+        "admissionDate": { "type": "string" },
+        "status": { "type": "string", "enum": ["ACTIVE", "INACTIVE"] },
+        "parentUids": { "type": "array", "description": "Linked parent UIDs (max 5)" },
+        "createdByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "admissionNumber",
+        "name",
+        "fatherName",
+        "motherName",
+        "dob",
+        "gender",
+        "className",
+        "section",
+        "rollNumber",
+        "parentMobile",
+        "address",
+        "admissionDate",
+        "status",
+        "parentUids",
+        "createdByUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Teacher": {
+      "title": "Teacher",
+      "description": "Faculty profile with assigned classes, subjects, and daily attendance status.",
+      "type": "object",
+      "properties": {
+        "employeeId": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "qualification": { "type": "string" },
+        "assignedClasses": { "type": "array" },
+        "assignedSubjects": { "type": "array" },
+        "attendanceStatus": { "type": "string", "enum": ["PRESENT", "ABSENT", "ON_LEAVE"] },
+        "status": { "type": "string", "enum": ["ACTIVE", "INACTIVE"] },
+        "joiningDate": { "type": "string" },
+        "linkedUserUid": { "type": "string" },
+        "photoUri": { "type": "string" },
+        "createdByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "employeeId",
+        "name",
+        "phone",
+        "email",
+        "qualification",
+        "assignedClasses",
+        "assignedSubjects",
+        "attendanceStatus",
+        "status",
+        "joiningDate",
+        "createdByUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SchoolSettings": {
+      "title": "SchoolSettings",
+      "description": "Institutional profile and integration configuration for Sunrise Education Academy.",
+      "type": "object",
+      "properties": {
+        "schoolName": { "type": "string" },
+        "location": { "type": "string" },
+        "medium": { "type": "string" },
+        "classesRange": { "type": "string" },
+        "schoolType": { "type": "string" },
+        "academicSession": { "type": "string" },
+        "whatsappConfigured": { "type": "boolean" },
+        "principalName": { "type": "string" },
+        "contactPhone": { "type": "string" },
+        "contactEmail": { "type": "string" },
+        "updatedByUid": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "schoolName",
+        "location",
+        "medium",
+        "classesRange",
+        "schoolType",
+        "academicSession",
+        "whatsappConfigured",
+        "updatedByUid",
+        "updatedAt"
+      ]
+    },
+    "SchoolNotice": {
+      "title": "SchoolNotice",
+      "description": "School notices, holidays, and upcoming events.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "eventDate": { "type": "string" },
+        "category": { "type": "string", "enum": ["EVENT", "HOLIDAY", "NOTICE"] },
+        "audience": { "type": "string", "enum": ["ALL", "STAFF", "PARENTS"] },
+        "createdByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title",
+        "description",
+        "eventDate",
+        "category",
+        "audience",
+        "createdByUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Immutable school activity audit trail.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "actorName": { "type": "string" },
+        "actorUid": { "type": "string" },
+        "category": { "type": "string", "enum": ["STUDENT", "TEACHER", "ROLE", "SYSTEM"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "actorName", "actorUid", "category", "createdAt"]
+    },
+    "AdmissionEnquiry": {
+      "title": "AdmissionEnquiry",
+      "description": "Admission enquiry summary record.",
+      "type": "object",
+      "properties": {
+        "studentName": { "type": "string" },
+        "parentMobile": { "type": "string" },
+        "interestedClass": { "type": "string" },
+        "status": { "type": "string", "enum": ["NEW", "FOLLOW_UP", "CONVERTED", "CLOSED"] },
+        "createdByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentName", "parentMobile", "interestedClass", "status", "createdByUid", "createdAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Daily student attendance record.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string" },
+        "date": { "type": "string" },
+        "className": { "type": "string" },
+        "status": { "type": "string", "enum": ["PRESENT", "ABSENT", "LEAVE"] },
+        "parentUids": { "type": "array" },
+        "recordedByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "date", "className", "status", "parentUids", "recordedByUid", "createdAt"]
+    },
+    "FeeRecord": {
+      "title": "FeeRecord",
+      "description": "Student fee record for monthly collection and pending summary.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string" },
+        "monthKey": { "type": "string" },
+        "amountDue": { "type": "number" },
+        "amountPaid": { "type": "number" },
+        "status": { "type": "string", "enum": ["PAID", "PARTIAL", "PENDING"] },
+        "parentUids": { "type": "array" },
+        "updatedByUid": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "monthKey", "amountDue", "amountPaid", "status", "parentUids", "updatedByUid", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User accounts and server-enforced roles"
+    },
+    "/students/{studentId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Student records (Nursery to Class 8)"
+    },
+    "/teachers/{teacherId}": {
+      "schema": { "$ref": "#/entities/Teacher" },
+      "description": "Teacher profiles and assignments"
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SchoolSettings" },
+      "description": "School profile and settings"
+    },
+    "/notices/{noticeId}": {
+      "schema": { "$ref": "#/entities/SchoolNotice" },
+      "description": "School notices and upcoming events"
+    },
+    "/activities/{activityId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "Audit log of school management actions"
+    },
+    "/admissions/{admissionId}": {
+      "schema": { "$ref": "#/entities/AdmissionEnquiry" },
+      "description": "Admission enquiries"
+    },
+    "/attendance/{attendanceId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Daily attendance records"
+    },
+    "/fees/{feeId}": {
+      "schema": { "$ref": "#/entities/FeeRecord" },
+      "description": "Fee collection and pending records"
+    }
+  }
+}

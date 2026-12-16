@@ -1,0 +1,6 @@
+{
+  "name": "Sunrise School",
+  "description": "School management system for Sunrise Education Academy with role-based access, admin dashboard, student management, and teacher management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

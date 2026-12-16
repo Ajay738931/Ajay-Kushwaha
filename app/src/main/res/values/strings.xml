@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">Sunrise School</string>
+    <string name="school_full_name">Sunrise Education Academy</string>
+    <string name="school_location">Pichhore, Shivpuri, Madhya Pradesh</string>
+    <string name="action_sign_in_google">Sign in with Google</string>
+    <string name="action_sign_out">Sign out</string>
+    <string name="cd_school_logo">Sunrise Education Academy Crest</string>
+    <string name="cd_campus_banner">Sunrise Education Academy Campus Banner</string>
+    <string name="cd_open_drawer">Open navigation sidebar</string>
+    <string name="cd_close_drawer">Close navigation sidebar</string>
+    <string name="cd_back">Navigate back</string>
+</resources>
